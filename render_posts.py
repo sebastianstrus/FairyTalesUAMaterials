@@ -4,7 +4,7 @@ Grafiki na Instagram (Reels / Stories, 1080x1920) dla bajek "Світ Казок
 
   python3 render_posts.py template        -> graphics/template.png (pusty szablon)
   python3 render_posts.py story ua1       -> graphics/ua1.png
-  python3 render_posts.py all             -> wszystkie 320 bajek
+  python3 render_posts.py all             -> wszystkie bajki (równolegle)
 
 Dane (teksty, ilustracje, ikona) są czytane z projektu aplikacji, domyślnie
 ~/Desktop/FairyTalesUA. Inna lokalizacja: FAIRYTALES_APP=/ścieżka/do/FairyTalesUA
@@ -29,8 +29,17 @@ OUT = Path(__file__).resolve().parent / "graphics"
 FONT = "/System/Library/Fonts/SFNSRounded.ttf"
 ICON = APP / "Assets.xcassets" / "AppIcon.appiconset" / "app_icon_ua.png"
 BRAND = ("Світ", "Казок")   # jak na ikonie: "Світ" biały, "Казок" złoty
-# Zachęta do pobrania aplikacji, bez nazwy platformy (iOS/Android)
-CTA = "Завантаж додаток – понад 300 казок!"
+
+
+def _cta():
+    """Zachęta do pobrania aplikacji, bez nazwy platformy (iOS/Android).
+    Liczba bajek brana z aplikacji, zaokrąglona w dół do setek."""
+    count = len(json.loads(STORIES.read_text(encoding="utf-8"))["stories"])
+    hundreds = count // 100 * 100
+    return f"Завантаж додаток – {'понад ' if count > hundreds else ''}{hundreds} казок!"
+
+
+CTA = _cta()
 
 W, H = 1080, 1920
 # Pola, które wypełnia skrypt (x0, y0, x1, y1). Zostawiony margines u góry/dołu
@@ -216,6 +225,26 @@ def fit_text(draw, text, box, sizes, weight, spacing):
     return f, lines, lh
 
 
+def illustration_path(n):
+    """Plik ilustracji z katalogu .imageset (PNG, JPG… – według Contents.json)."""
+    folder = IMAGES / f"image_{n}.imageset"
+    meta = json.loads((folder / "Contents.json").read_text(encoding="utf-8"))
+    name = next(i["filename"] for i in meta["images"] if i.get("filename"))
+    return folder / name
+
+
+_TEMPLATE = None
+
+
+def _render_one(story):
+    global _TEMPLATE
+    if _TEMPLATE is None:
+        _TEMPLATE = make_template()
+    path = OUT / f"{story['id']}.png"
+    render_story(_TEMPLATE, story).save(path)
+    return path
+
+
 def render_story(template, story):
     img = template.copy()
     d = ImageDraw.Draw(img)
@@ -232,7 +261,7 @@ def render_story(template, story):
 
     # ilustracja
     x0, y0, x1, y1 = LAYOUT["image"]
-    pic = Image.open(IMAGES / f"image_{n}.imageset" / f"image_{n}.png").convert("RGBA")
+    pic = Image.open(illustration_path(n)).convert("RGBA")
     pic = pic.resize((x1 - x0, y1 - y0), Image.LANCZOS)
     pic.putalpha(rounded_mask(pic.size, RADIUS_IMAGE))
     img.alpha_composite(pic, (x0, y0))
@@ -259,10 +288,10 @@ def main():
     stories = json.loads(STORIES.read_text(encoding="utf-8"))["stories"]
     if cmd == "story":
         stories = [s for s in stories if s["id"] in sys.argv[2:]]
-    for s in stories:
-        path = OUT / f"{s['id']}.png"
-        render_story(template, s).save(path)
-        print(path)
+    from multiprocessing import Pool
+    with Pool() as pool:
+        for path in pool.imap(_render_one, stories, chunksize=4):
+            print(path)
 
 
 if __name__ == "__main__":

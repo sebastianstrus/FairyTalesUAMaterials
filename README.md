@@ -4,9 +4,9 @@ Materiały do publikacji bajek z aplikacji „Світ Казок” (Reels / St
 
 | Folder / plik | Zawartość |
 |---|---|
-| `graphics/ua1.png` … `graphics/ua320.png` | Grafiki 1080×1920: ikona i nazwa aplikacji, zachęta do pobrania, tytuł, ilustracja, tekst bajki |
+| `graphics/ua1.png` … `graphics/ua1000.png` | Grafiki 1080×1920: ikona i nazwa aplikacji, zachęta do pobrania, tytuł, ilustracja, tekst bajki |
 | `graphics/template.png` | Pusty szablon (bez tytułu, ilustracji i tekstu) |
-| `audio/ua1.mp3` … `audio/ua320.mp3` | Czytane bajki; numer pliku odpowiada numerowi grafiki |
+| `audio/ua1.mp3` … `audio/ua1000.mp3` | Czytane bajki; numer pliku odpowiada numerowi grafiki |
 | `render_posts.py` | Skrypt generujący grafiki |
 
 ## Generowanie grafik
@@ -18,7 +18,7 @@ inną ścieżkę można podać w zmiennej `FAIRYTALES_APP`).
 ```bash
 python3 render_posts.py template      # pusty szablon
 python3 render_posts.py story ua1     # jedna bajka
-python3 render_posts.py all           # wszystkie 320
+python3 render_posts.py all           # wszystkie 1000
 ```
 
-Kolory, układ (`LAYOUT`) i tekst zachęty (`CTA`) są zdefiniowane na początku skryptu.
+Kolory i układ (`LAYOUT`) są zdefiniowane na początku skryptu. Liczba bajek w zachęcie (`CTA`) jest liczona automatycznie z aplikacji.
