@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and download Instagram posts and narrated Reels for the Світ Казок fairy tale app.">
+  <title>Світ Казок Media Library</title>
+  <link rel="icon" href="assets/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell navigation">
+      <a class="brand" href="./" aria-label="Світ Казок media library">
+        <img src="assets/icon-64.png" width="40" height="40" alt="">
+        <span>Світ <span class="gold">Казок</span></span>
+      </a>
+      <a class="nav-link" href="#library">Browse media</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Світ Казок<br><em>Media Library</em></h1>
+        <p>Every fairy tale has a 4:5 Instagram post (JPG) and a 9:16 Reel (MP4) with the narrated story. Download the files, or copy their links and caption for Buffer.</p>
+        <a class="primary" href="#library">Browse fairy tales</a>
+      </div>
+      <img class="hero-art" id="hero-art" width="1080" height="1350" alt="Sample fairy tale post">
+    </section>
+    <section id="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <h2 id="library-title">Media catalog</h2>
+        <p id="library-count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="filters">
+        <label for="search">Find a fairy tale</label>
+        <input id="search" type="search" placeholder="Search by title or number, e.g. 42" autocomplete="off">
+      </div>
+      <div class="item-grid" id="item-grid"></div>
+      <button type="button" class="control more" id="more" hidden>Load more</button>
+      <noscript><p>Enable JavaScript to search and preview posts and Reels.</p></noscript>
+    </section>
+  </main>
+  <footer class="shell footer">
+    Matching files share a name: <code>posts/uaN.jpg</code>, <code>reels/uaN.mp4</code>, <code>captions/uaN.txt</code>.
+  </footer>
+
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <div class="dialog-header">
+      <h2 id="preview-title"></h2>
+      <form method="dialog"><button class="control" type="submit">Close</button></form>
+    </div>
+    <video id="preview-video" controls playsinline preload="none"></video>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <template id="item-template">
+    <article class="item">
+      <button class="preview" type="button">
+        <img width="1080" height="1350" loading="lazy" decoding="async" alt="">
+        <span>▶ Preview Reel</span>
+      </button>
+      <div class="meta">
+        <span class="number"></span>
+        <h3 class="title" lang="uk"></h3>
+      </div>
+      <div class="downloads">
+        <a class="control post-link" download>Post JPG</a>
+        <a class="control reel-link" download>Reel MP4</a>
+        <button class="control copy-caption" type="button">Copy caption</button>
+        <button class="control copy-links" type="button">Copy links</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
