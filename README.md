@@ -1,6 +1,6 @@
 # Світ Казок – materiały na Instagram
 
-Katalog online: **https://sebastianstrus.github.io/FairyTalesUAMaterials/** – podgląd rolek, pobieranie plików
+Katalog online: **https://sebastianstrus.com/FairyTalesUAMaterials/** – podgląd rolek, pobieranie plików
 oraz przyciski „Kopiuj opis” i „Kopiuj linki” (bezpośrednie adresy JPG i MP4, np. do Buffer).
 
 Materiały do publikacji bajek z aplikacji „Світ Казок” (Reels / Stories / posty).
@@ -58,5 +58,5 @@ Jednorazowo: **Settings → Pages → Build and deployment → Source: GitHub Ac
 **Actions → Deploy catalog to Pages → Run workflow**.
 
 Bezpośrednie adresy plików (do Buffer):
-`https://sebastianstrus.github.io/FairyTalesUAMaterials/posts/ua1.jpg`,
-`https://sebastianstrus.github.io/FairyTalesUAMaterials/reels/ua1.mp4`.
+`https://sebastianstrus.com/FairyTalesUAMaterials/posts/ua1.jpg`,
+`https://sebastianstrus.com/FairyTalesUAMaterials/reels/ua1.mp4`.
